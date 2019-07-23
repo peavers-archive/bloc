@@ -32,11 +32,11 @@ BlocBuilder<BlocA, BlocAState>(
 )
 ```
 
-Only specify the bloc if you wish to provide a bloc that is otherwise not accessible via `BlocProvider` and the current `BuildContext`.
+Only specify the bloc if you wish to provide a bloc that will be scoped to a single widget and isn't accessible via a parent `BlocProvider` and the current `BuildContext`.
 
 ```dart
 BlocBuilder<BlocA, BlocAState>(
-  bloc: blocA,
+  bloc: blocA, // provide the local bloc instance
   builder: (context, state) {
     // return widget here based on BlocA's state
   }
