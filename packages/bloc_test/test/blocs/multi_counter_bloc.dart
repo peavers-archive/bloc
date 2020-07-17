@@ -2,17 +2,15 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 
-enum MultiCounterEvent { increment }
+import 'blocs.dart';
 
-class MultiCounterBloc extends Bloc<MultiCounterEvent, int> {
+class MultiCounterBloc extends Bloc<CounterEvent, int> {
   MultiCounterBloc() : super(0);
 
   @override
-  Stream<int> mapEventToState(
-    MultiCounterEvent event,
-  ) async* {
+  Stream<int> mapEventToState(CounterEvent event) async* {
     switch (event) {
-      case MultiCounterEvent.increment:
+      case CounterEvent.increment:
         yield state + 1;
         yield state + 1;
         break;
